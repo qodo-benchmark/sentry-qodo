@@ -866,7 +866,7 @@ class GroupSerializer(GroupSerializerBase):
 
         return {
             item: {
-                "times_seen": times_seen.get(item.id, 0),
+                "times_seen": max(times_seen.get(item.id, 0), user_counts.get(item.id, 0)),
                 "first_seen": first_seen.get(item.id),
                 "last_seen": last_seen.get(item.id),
                 "user_count": user_counts.get(item.id, 0),

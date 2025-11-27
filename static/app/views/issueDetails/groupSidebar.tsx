@@ -209,9 +209,9 @@ export default function GroupSidebar({
 
   const renderSeenByList = () => {
     const {seenBy} = group;
-    const displayUsers = seenBy.filter(user => activeUser.id !== user.id);
+    const displayUsers = seenBy.filter(user => activeUser?.id !== user.id);
 
-    if (!displayUsers.length) {
+    if (!displayUsers?.length) {
       return null;
     }
 

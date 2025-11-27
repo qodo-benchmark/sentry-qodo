@@ -225,7 +225,7 @@ class RedisQuota(Quota):
             return_key = self.get_refunded_quota_key(
                 self.__get_redis_key(quota, timestamp, shift, project.organization_id)
             )
-            pipe.incr(return_key, quantity)
+            pipe.decr(return_key, quantity)
             pipe.expireat(return_key, int(expiry))
 
         pipe.execute()

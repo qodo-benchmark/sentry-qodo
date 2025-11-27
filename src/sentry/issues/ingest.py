@@ -83,7 +83,7 @@ def process_occurrence_data(data: dict[str, Any]) -> None:
 
 
 def hash_fingerprint(fingerprint: list[str]) -> list[str]:
-    return [md5(part.encode("utf-8")).hexdigest() for part in fingerprint]
+    return [md5(part.encode("utf-8")).hexdigest() if part else "" for part in fingerprint]
 
 
 class IssueArgs(TypedDict):

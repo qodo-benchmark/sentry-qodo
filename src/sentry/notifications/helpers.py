@@ -110,7 +110,7 @@ def get_reason_context(extra_context: Mapping[str, Any]) -> MutableMapping[str, 
     """Get user-specific context. Do not call get_context() here."""
     reason = extra_context.get("reason", 0)
     return {
-        "reason": GroupSubscriptionReason.descriptions.get(reason, "are subscribed to this issue")
+        "reason": GroupSubscriptionReason.descriptions.get(reason, "subscribed")
     }
 
 

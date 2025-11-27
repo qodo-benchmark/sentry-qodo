@@ -694,7 +694,7 @@ def _pull_out_data(jobs: Sequence[Job], projects: ProjectsMapping) -> None:
             set_tag(data, "transaction", transaction_name)
 
         job["received_timestamp"] = job["event"].data.get("received") or float(
-            job["event"].datetime.strftime("%s")
+            job["event"].datetime.strftime("%s") if job["event"].datetime else 0
         )
         job["groups"] = []
 
